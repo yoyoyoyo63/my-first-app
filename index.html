@@ -1,11 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    ようこそ私のページへ！
-</body>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="走って、跳んで、ロボットを倒す横スクロールアクションゲーム。"
+    />
+    <title>ネオンランナー | 横スクロールアクション</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="ネオンランナー">
+          <span class="wordmark-icon" aria-hidden="true">N</span>
+          <span>NEON<span class="wordmark-light"> RUNNER</span></span>
+        </a>
+        <span class="level-tag"><span class="live-dot"></span> STAGE 01</span>
+      </header>
+
+      <section class="game-card" aria-label="ゲーム画面">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">THE FIRST MISSION</p>
+            <h1>ネオンランナー</h1>
+          </div>
+          <div class="health-panel">
+            <span class="health-label">LIFE</span>
+            <span id="health" class="health" aria-label="ライフ 3">♥ ♥ ♥</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas
+            id="game"
+            width="960"
+            height="540"
+            tabindex="0"
+            aria-label="横スクロールアクションゲーム。左右キーで移動、スペースキーでジャンプ、Jキーで攻撃。"
+          >
+            お使いのブラウザはCanvasに対応していません。
+          </canvas>
+          <div class="canvas-corner canvas-corner--left" aria-hidden="true"></div>
+          <div class="canvas-corner canvas-corner--right" aria-hidden="true"></div>
+        </div>
+
+        <div class="game-footer">
+          <p id="message" class="message" aria-live="polite">
+            ゴールを目指そう。ロボットはジャンプで踏んでも倒せるよ！
+          </p>
+          <button id="restart" class="restart-button" type="button" hidden>
+            もう一度プレイ <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="操作方法">
+        <div class="control-group">
+          <span class="control-icon" aria-hidden="true">⌨</span>
+          <p><strong>移動</strong><span>← → / A D</span></p>
+        </div>
+        <div class="control-group">
+          <span class="control-icon control-icon--jump" aria-hidden="true">↑</span>
+          <p><strong>ジャンプ</strong><span>Space / ↑ / W</span></p>
+        </div>
+        <div class="control-group">
+          <span class="control-icon control-icon--attack" aria-hidden="true">✦</span>
+          <p><strong>攻撃</strong><span>J / X</span></p>
+        </div>
+      </section>
+
+      <nav class="touch-controls" aria-label="タッチ操作">
+        <div class="touch-movement">
+          <button class="touch-button" type="button" data-control="left" aria-label="左へ移動">←</button>
+          <button class="touch-button" type="button" data-control="right" aria-label="右へ移動">→</button>
+        </div>
+        <div class="touch-actions">
+          <button class="touch-button touch-button--jump" type="button" data-control="jump" aria-label="ジャンプ">↑</button>
+          <button class="touch-button touch-button--attack" type="button" data-control="attack" aria-label="攻撃">✦</button>
+        </div>
+      </nav>
+
+      <footer class="page-footer">
+        <span>RUN FAST. STAY BRIGHT.</span>
+        <span>MADE FOR THE NEXT ADVENTURE <span class="footer-star">✳</span></span>
+      </footer>
+    </main>
+  </body>
 </html>

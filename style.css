@@ -1,0 +1,417 @@
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: #101117;
+  color: #f3f1ea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --muted: #898995;
+  --line: #292a34;
+  --lime: #d3ff69;
+  --pink: #ff6fae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(65 48 89 / 18%), transparent 58%),
+    #101117;
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(100% - 40px, 1056px);
+  margin: 0 auto;
+  padding: 28px 0 20px;
+}
+
+.topbar,
+.wordmark,
+.level-tag,
+.game-heading,
+.health-panel,
+.game-footer,
+.controls,
+.control-group,
+.page-footer {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.game-heading,
+.game-footer,
+.page-footer {
+  justify-content: space-between;
+}
+
+.topbar {
+  height: 36px;
+  margin-bottom: 29px;
+}
+
+.wordmark {
+  gap: 10px;
+  color: #f3f1ea;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.wordmark-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--lime);
+  border-radius: 8px;
+  color: var(--lime);
+  font-family: "DM Mono", monospace;
+  font-size: 15px;
+  letter-spacing: 0;
+  transform: rotate(-5deg);
+}
+
+.wordmark-light {
+  color: var(--muted);
+}
+
+.level-tag {
+  gap: 8px;
+  color: #c5c4ca;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 10px rgb(211 255 105 / 65%);
+}
+
+.game-card {
+  overflow: hidden;
+  padding: 25px 26px 0;
+  border: 1px solid #30313b;
+  border-radius: 15px;
+  background: #191a22;
+  box-shadow: 0 20px 70px rgb(0 0 0 / 22%);
+}
+
+.game-heading {
+  min-height: 54px;
+  margin-bottom: 19px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #858590;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.health-panel {
+  gap: 11px;
+  padding: 9px 12px;
+  border: 1px solid #33343e;
+  border-radius: 8px;
+  background: #20212a;
+}
+
+.health-label {
+  color: #92929c;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.health {
+  color: var(--pink);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #42414d;
+  border-radius: 9px;
+  background: #2a1e45;
+  line-height: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  outline: none;
+  touch-action: none;
+}
+
+.canvas-corner {
+  position: absolute;
+  bottom: 11px;
+  width: 6px;
+  height: 6px;
+  border: solid rgb(255 255 255 / 48%);
+  pointer-events: none;
+}
+
+.canvas-corner--left {
+  left: 11px;
+  border-width: 0 0 1px 1px;
+}
+
+.canvas-corner--right {
+  right: 11px;
+  border-width: 0 1px 1px 0;
+}
+
+.game-footer {
+  min-height: 56px;
+  gap: 14px;
+}
+
+.message {
+  margin: 0;
+  color: #aaa9b2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.restart-button {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid #5b6544;
+  border-radius: 7px;
+  background: rgb(211 255 105 / 8%);
+  color: var(--lime);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.restart-button:hover {
+  transform: translateY(-1px);
+  background: rgb(211 255 105 / 15%);
+}
+
+.restart-button span {
+  padding-left: 5px;
+}
+
+.restart-button[hidden] {
+  display: none;
+}
+
+.controls {
+  justify-content: center;
+  gap: clamp(24px, 7vw, 82px);
+  padding: 24px 0 19px;
+}
+
+.control-group {
+  gap: 10px;
+}
+
+.control-icon {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid #373842;
+  border-radius: 8px;
+  background: #1b1c24;
+  color: var(--lime);
+  font-size: 16px;
+}
+
+.control-icon--jump {
+  color: #a7a4ff;
+}
+
+.control-icon--attack {
+  color: var(--pink);
+}
+
+.control-group p {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  font-size: 11px;
+}
+
+.control-group strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.control-group p span {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.touch-controls {
+  display: none;
+  justify-content: space-between;
+  padding: 0 0 20px;
+}
+
+.touch-movement,
+.touch-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.touch-button {
+  width: 54px;
+  height: 48px;
+  border: 1px solid #41424c;
+  border-radius: 12px;
+  background: #20212a;
+  color: #eeeef2;
+  font-size: 19px;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-button:active {
+  border-color: var(--lime);
+  background: #303724;
+}
+
+.touch-button--jump {
+  color: #b7b3ff;
+}
+
+.touch-button--attack {
+  color: var(--pink);
+}
+
+.page-footer {
+  padding-top: 13px;
+  border-top: 1px solid #24252e;
+  color: #696a75;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.footer-star {
+  padding-left: 3px;
+  color: var(--lime);
+}
+
+@media (max-width: 600px) {
+  .game-shell {
+    width: min(100% - 24px, 520px);
+    padding-top: 17px;
+  }
+
+  .topbar {
+    margin-bottom: 17px;
+  }
+
+  .game-card {
+    padding: 17px 12px 0;
+    border-radius: 12px;
+  }
+
+  .game-heading {
+    margin-bottom: 13px;
+  }
+
+  .health-panel {
+    gap: 7px;
+    padding: 8px 9px;
+  }
+
+  .health {
+    font-size: 12px;
+  }
+
+  .game-footer {
+    min-height: 54px;
+  }
+
+  .message {
+    max-width: 68%;
+    font-size: 10px;
+  }
+
+  .restart-button {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .controls {
+    justify-content: space-between;
+    gap: 9px;
+    padding: 18px 2px;
+  }
+
+  .control-group {
+    gap: 6px;
+  }
+
+  .control-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 14px;
+  }
+
+  .control-group strong {
+    font-size: 10px;
+  }
+
+  .control-group p span {
+    font-size: 8px;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+
+  .page-footer {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
